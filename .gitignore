@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+
+# Challenge data is local and is not included in this repository.
+/train.csv
+/test.csv.gz
+/*.zip
+
+# Re-creatable large prediction table; keep the compact official payload/reports.
+/reports/predictions/*.csv

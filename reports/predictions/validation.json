@@ -1,0 +1,42 @@
+{
+  "split": "train days 0-3 -> holdout day 4; day 4 density simulated with three disjoint search-id shards",
+  "train_base_rows": 837898,
+  "t100_rows": 162863,
+  "t33_rows": 352042,
+  "base_features": 87,
+  "trajectory_features": 199,
+  "mix_basefull_0.00": 0.3259227769696169,
+  "mix_basefull_0.25": 0.32639007551674865,
+  "mix_basefull_0.40": 0.32690520344582275,
+  "mix_basefull_0.50": 0.32727025067502347,
+  "selected_base_weight": 0.5,
+  "bootstrap_vs_tmix": {
+    "w0.25": {
+      "delta": 0.0004672985471317724,
+      "ci95": [
+        -0.0005600654796580784,
+        0.0015166184253757816
+      ],
+      "wins": 422,
+      "losses": 396
+    },
+    "w0.40": {
+      "delta": 0.0009824264762059271,
+      "ci95": [
+        -0.00035086601128568866,
+        0.002306391164893284
+      ],
+      "wins": 578,
+      "losses": 535
+    },
+    "w0.50": {
+      "delta": 0.0013474737054065937,
+      "ci95": [
+        -0.00010090826017403741,
+        0.0028136233624536534
+      ],
+      "wins": 639,
+      "losses": 603
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "pipeline": "BaseFull (E5 + ColBERT + cross-day history) + 50/50 T100/T33; BaseFull gated on no-next rows",
+  "train_days": [
+    3,
+    4
+  ],
+  "test_rows": 979632,
+  "prediction_rows": 979632,
+  "packed_rows": 979632,
+  "test_id": "e67d5baccf816b64fcfcd41adbb07da8ddbd851b570cc7ddff737dcf96ea066c",
+  "test_sha256": "77a09b9b08742985b896bce4761c7845cccf97dcf5a61f43bca470c36cefde48",
+  "test_days": {
+    "8": {
+      "rows": 198917,
+      "searches": 5965
+    },
+    "9": {
+      "rows": 206947,
+      "searches": 6255
+    },
+    "10": {
+      "rows": 189393,
+      "searches": 5627
+    },
+    "11": {
+      "rows": 202955,
+      "searches": 6107
+    },
+    "12": {
+      "rows": 181420,
+      "searches": 5414
+    }
+  },
+  "basefull_features": [
+    "pctr",
+    "pctr_logit",
+    "log_price",
+    "log_age",
+    "category",
+    "location_id",
+    "user_logcat_view_share_7d",
+    "price_vs_user_logcat_median_7d",
+    "user_item_views_7d",
+    "uiv_recency",
+    "log_u_views_7d",
+    "log_lc_views_7d",
+    "log_lc_hrs",
+    "q_size",
+    "pctr_qz",
+    "logit_qz",
+    "pctr_qrank",
+    "pctr_qmax_diff",
+    "pctr_qmed_diff",
+    "pctr_qratio_max",
+    "pctr_q_med",
+    "pctr_q_max",
+    "pctr_q_std",
+    "lp_qz",
+    "lp_qrank",
+    "lp_qmed_diff",
+    "la_qz",
+    "la_qrank",
+    "pvm_qz",
+    "q_len",
+    "t_len",
+    "t_len_qz",
+    "has_hidden",
+    "tok_cov_q",
+    "tok_jaccard",
+    "tok_cov_qz",
+    "tok_jac_qz",
+    "pctr_x_cov",
+    "pctr_x_uiv",
+    "pctr_x_lcshare",
+    "semantic_query_cosine",
+    "semantic_peer_cosine",
+    "semantic_pctr_weighted_peer_cosine",
+    "semantic_query_rank",
+    "semantic_query_gap_to_best",
+    "colbert_q2t_mean",
+    "colbert_q2t_min",
+    "colbert_t2q_mean",
+    "colbert_f1",
+    "colbert_prec_minus_rec",
+    "t_head_q_cos",
+    "q_head_t_cos",
+    "head_head_cos",
+    "num_match_ratio",
+    "num_mismatch_cnt",
+    "acc_mismatch",
+    "colbert_q2t_mean_q_z",
+    "colbert_q2t_mean_q_rank",
+    "colbert_q2t_min_q_z",
+    "colbert_q2t_min_q_rank",
+    "colbert_t2q_mean_q_z",
+    "colbert_t2q_mean_q_rank",
+    "colbert_f1_q_z",
+    "colbert_f1_q_rank",
+    "t_head_q_cos_q_z",
+    "t_head_q_cos_q_rank",
+    "rn_p_diff_prev",
+    "rn_p_diff_next",
+    "rn_p_ratio_top1",
+    "rn_lp_diff_top1",
+    "hist_item_imp",
+    "hist_item_clk_rate",
+    "hist_item_gain_mean",
+    "hist_item_pctr_diff",
+    "hist_item_price_ratio",
+    "hist_item_price_dropped",
+    "hist_query_imp",
+    "hist_query_gain_mean",
+    "hist_item_clk_rate_q_z",
+    "hist_item_gain_mean_q_z",
+    "hist_item_pctr_diff_q_z",
+    "hist_category_clk",
+    "hist_category_c3",
+    "hist_category_calib",
+    "hist_location_id_clk",
+    "hist_location_id_c3",
+    "hist_location_id_calib"
+  ],
+  "trajectory_features": 199,
+  "trajectory_train": "day 3 post-rollout + day 4; T33 uses two independently seeded 33% search-id views per day",
+  "trajectory_inference": "within-day only; test days never stitched across midnight",
+  "history_deshift": {
+    "hours": "subtract 24*(day-8) from item/logcat view ages",
+    "count_factors": {
+      "0": 1.0,
+      "1": 0.88,
+      "2": 0.72,
+      "3": 0.48,
+      "4": 0.39
+    }
+  },
+  "validation_day4": {
+    "split": "train days 0-3 -> holdout day 4; day 4 density simulated with three disjoint search-id shards",
+    "train_base_rows": 837898,
+    "t100_rows": 162863,
+    "t33_rows": 352042,
+    "base_features": 87,
+    "trajectory_features": 199,
+    "mix_basefull_0.00": 0.3259227769696169,
+    "mix_basefull_0.25": 0.32639007551674865,
+    "mix_basefull_0.40": 0.32690520344582275,
+    "mix_basefull_0.50": 0.32727025067502347,
+    "selected_base_weight": 0.5,
+    "bootstrap_vs_tmix": {
+      "w0.25": {
+        "delta": 0.0004672985471317724,
+        "ci95": [
+          -0.0005600654796580784,
+          0.0015166184253757816
+        ],
+        "wins": 422,
+        "losses": 396
+      },
+      "w0.40": {
+        "delta": 0.0009824264762059271,
+        "ci95": [
+          -0.00035086601128568866,
+          0.002306391164893284
+        ],
+        "wins": 578,
+        "losses": 535
+      },
+      "w0.50": {
+        "delta": 0.0013474737054065937,
+        "ci95": [
+          -0.00010090826017403741,
+          0.0028136233624536534
+        ],
+        "wins": 639,
+        "losses": 603
+      }
+    }
+  },
+  "base_weight_on_no_next": 0.5,
+  "score_summary": {
+    "mean": -4.8796817281315796e-11,
+    "std": 0.9797561764717102,
+    "no_next_query_share": 0.5919038986068238,
+    "has_next_query_share": 0.4080961013931762
+  },
+  "models_dir": "reports/models/avito_winter",
+  "elapsed_seconds": 2333.9,
+  "test_trajectory_density": "complete observed day graph; no second 33% subsampling",
+  "elapsed_inference_seconds": 110.4
+}

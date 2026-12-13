@@ -1,0 +1,1 @@
+{"tokenizer_name": "intfloat/multilingual-e5-small", "apply_pca": 64, "apply_zipf": true, "hidden_dim": 64, "seq_length": 1000000, "normalize": false}

@@ -1,0 +1,1 @@
+"""AvitoWinter Avito ranking iteration."""
